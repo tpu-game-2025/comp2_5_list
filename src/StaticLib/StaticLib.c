@@ -21,12 +21,24 @@ void initialize_list(list* l)
 // 先頭にデータを追加
 void push_front(list* l, node* p)
 {
+	if ( !l || !p) return NULL;
+	p->pNext = l->header;
+	l->header = p;
 	// ToDo: ここにコードを追加
 }
 
 // pの次のノードを削除
 void remove_next(list* l, node* p)
 {
+	if (!l || !p) return NULL;
+
+	node* temp = NULL;
+	node** target = (p == NULL) ? &l->header : &p->pNext;
+	temp = *target;
+
+	if (!temp) return;
+
+	*target = temp->pNext;
 	// ToDo: ここにコードを追加
 }
 
